@@ -17,6 +17,22 @@ The trainer reports stratified holdout accuracy and saves the fitted model
 bundle to `client/ml/models/gesture_classifier.joblib`. Its default input files
 are the top-level `wave`, `up`, `down`, and `handshake` captures.
 
+## Live gesture detection
+
+Run the model against the glove's HTTP telemetry endpoint with:
+
+```sh
+./run_gesture_detector.sh http://192.168.4.1/telemetry
+```
+
+Replace the example URL with the glove's telemetry URL. Optional positional
+arguments are polling interval, request timeout, confidence threshold, and
+model path, in that order.
+
+The script consumes firmware `Sensor,...` CSV responses, prints a result for
+each complete 10-sample window, and reports `No Gesture` when the strongest
+class probability is below `--confidence` (default `0.6`). Press Ctrl+C to stop.
+
 ## Edge TPU environment
 
 The Coral workflow is isolated in a Debian-based Docker image, separate from

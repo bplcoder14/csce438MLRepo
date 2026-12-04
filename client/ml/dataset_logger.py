@@ -1,5 +1,7 @@
 """Poll glove telemetry over HTTP and append labeled CSV samples."""
 
+from __future__ import annotations
+
 import argparse
 import csv
 import math
